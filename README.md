@@ -18,6 +18,7 @@ A modern, minimalist portfolio website template designed specifically for AI eng
 - **Education**: Academic background and certifications
 - **Portfolio**: Project showcase with hover effects and technology indicators
 - **Contact**: Social media links and professional connections
+- **AI Chatbot**: Interactive assistant for answering questions about the portfolio
 
 ### Technical Features
 - **Vanilla JavaScript**: No framework dependencies for optimal performance
@@ -25,6 +26,7 @@ A modern, minimalist portfolio website template designed specifically for AI eng
 - **Intersection Observer**: Efficient scroll-based animations
 - **Mobile-First Design**: Optimized for mobile devices
 - **Performance Optimized**: Debounced scroll events and efficient animations
+- **AI Chatbot**: Intelligent conversational interface with natural language processing
 
 ## 🎨 Color Scheme
 
@@ -56,6 +58,7 @@ Update the following sections in `index.html`:
 4. **Education**: Update with your academic background
 5. **Portfolio**: Add your actual projects with links and descriptions
 6. **Social Links**: Update footer social media links
+7. **Chatbot Knowledge Base**: Customize the chatbot responses in `script.js`
 
 ### Styling
 The website uses CSS custom properties (variables) for easy customization:
@@ -72,13 +75,42 @@ The website uses CSS custom properties (variables) for easy customization:
 ### Animations
 Customize animations by modifying the CSS keyframes and JavaScript timing functions.
 
+### AI Chatbot
+The website includes an intelligent chatbot that can answer questions about your background:
+
+**Features:**
+- **Interactive Interface**: Floating chat widget with smooth animations
+- **Natural Language Processing**: Understands various ways to ask questions
+- **Quick Questions**: Pre-defined buttons for common topics
+- **Responsive Design**: Works perfectly on mobile and desktop
+- **Typing Indicators**: Realistic chat experience with typing animations
+
+**Customization:**
+The chatbot knowledge base is located in `script.js` within the `AIChatbot` class. You can:
+- Add new response categories
+- Modify existing responses
+- Add more keywords for better matching
+- Customize the welcome message
+- Add new quick question buttons
+
+**Example customization:**
+```javascript
+this.knowledgeBase = {
+    experience: {
+        keywords: ['experience', 'work', 'job', 'career'],
+        response: 'Your custom experience response here...'
+    },
+    // Add more categories...
+};
+```
+
 ## 📁 File Structure
 
 ```
 pilarcode.github.io/
 ├── index.html          # Main HTML file
 ├── styles.css          # CSS styles and animations
-├── script.js           # JavaScript functionality
+├── script.js           # JavaScript functionality & AI chatbot
 └── README.md           # Project documentation
 ```
 

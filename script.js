@@ -348,3 +348,321 @@ const debouncedScrollHandler = debounce(() => {
 }, 10);
 
 window.addEventListener('scroll', debouncedScrollHandler);
+
+// AI Chatbot Functionality
+class AIChatbot {
+    constructor() {
+        this.isOpen = false;
+        this.isTyping = false;
+        this.knowledgeBase = {
+            experience: {
+                keywords: ['experience', 'work', 'job', 'career', 'employment', 'position', 'role'],
+                response: `I have extensive experience in AI and machine learning:
+
+• **Senior AI Engineer at TechCorp AI (2022-Present)**
+  Leading ML initiatives and developing AI solutions for enterprise clients. Specializing in computer vision and NLP applications.
+
+• **Machine Learning Engineer at DataFlow Systems (2020-2022)**
+  Developed and deployed ML models for predictive analytics and recommendation systems. Implemented MLOps practices.
+
+• **AI Research Assistant at University AI Lab (2018-2020)**
+  Conducted research in deep learning and neural networks. Published papers on novel architectures for computer vision.
+
+I've worked with technologies like Python, TensorFlow, PyTorch, Docker, AWS, and Kubernetes.`
+            },
+            skills: {
+                keywords: ['skills', 'technologies', 'languages', 'tools', 'expertise', 'proficient', 'know'],
+                response: `My core technical skills include:
+
+**Programming Languages:**
+• Python (primary language for ML/AI)
+• JavaScript, SQL, R
+
+**Machine Learning & AI:**
+• TensorFlow, PyTorch, Scikit-learn
+• Computer Vision (OpenCV, YOLO)
+• Natural Language Processing
+• Deep Learning & Neural Networks
+• Reinforcement Learning
+
+**Cloud & DevOps:**
+• AWS, Google Cloud Platform
+• Docker, Kubernetes
+• MLOps, MLflow
+
+**Data Science:**
+• Pandas, NumPy, Matplotlib
+• Jupyter Notebooks
+• Statistical Analysis
+
+**Other Tools:**
+• Git, LaTeX, CUDA
+• FastAPI, Streamlit
+
+I'm constantly learning and staying updated with the latest AI technologies and research.`
+            },
+            projects: {
+                keywords: ['projects', 'portfolio', 'work', 'applications', 'systems', 'built', 'developed'],
+                response: `Here are some of my key projects:
+
+**🤖 Computer Vision System**
+Advanced object detection and recognition using YOLO and custom neural networks. Technologies: Python, OpenCV, PyTorch
+
+**💬 NLP Chatbot**
+Intelligent conversational AI using transformer models and natural language processing. Technologies: Python, Transformers, FastAPI
+
+**📊 Predictive Analytics Platform**
+End-to-end ML platform for business intelligence and forecasting. Technologies: Python, Scikit-learn, Streamlit
+
+**🎮 Reinforcement Learning Agent**
+Autonomous agent trained using deep reinforcement learning for complex decision making. Technologies: Python, Gym, TensorFlow
+
+Each project demonstrates different aspects of AI/ML, from computer vision to natural language processing and reinforcement learning. I focus on creating practical, scalable solutions that solve real-world problems.`
+            },
+            education: {
+                keywords: ['education', 'degree', 'university', 'college', 'school', 'academic', 'background', 'study'],
+                response: `My educational background:
+
+**🎓 Master of Science in Computer Science**
+Stanford University (2018-2020)
+• Specialized in Artificial Intelligence and Machine Learning
+• Thesis: "Advanced Neural Network Architectures for Computer Vision"
+• GPA: 3.9/4.0
+
+**🎓 Bachelor of Science in Computer Science**
+MIT (2014-2018)
+• Major in Computer Science with minor in Mathematics
+• Graduated with honors
+• Completed research in algorithms and data structures
+
+**📜 Certifications:**
+• AWS Machine Learning Specialty
+• Google Cloud AI Engineer
+• Deep Learning Specialization by Andrew Ng
+• Various other ML/AI certifications
+
+My academic foundation provides me with strong theoretical knowledge that I apply to practical AI solutions.`
+            },
+            contact: {
+                keywords: ['contact', 'email', 'linkedin', 'github', 'social', 'reach', 'connect', 'message'],
+                response: `I'd love to connect! Here are my contact details:
+
+**📧 Email:** ai.engineer@example.com
+**💼 LinkedIn:** linkedin.com/in/ai-engineer
+**🐙 GitHub:** github.com/ai-engineer
+**🐦 Twitter:** @ai_engineer
+
+Feel free to reach out for:
+• Collaboration opportunities
+• AI/ML project discussions
+• Career opportunities
+• Technical consultations
+• Research partnerships
+
+I'm always interested in connecting with fellow AI enthusiasts and professionals!`
+            },
+            general: {
+                keywords: ['hello', 'hi', 'hey', 'how are you', 'what can you do', 'help'],
+                response: `Hello! I'm your AI assistant, here to help you learn more about my background and expertise. 
+
+I can tell you about:
+• My work experience and career journey
+• Technical skills and technologies I use
+• Projects I've built and developed
+• My educational background
+• How to get in touch with me
+
+Just ask me anything about my professional background, or use the quick question buttons above!`
+            }
+        };
+        
+        this.init();
+    }
+    
+    init() {
+        this.bindEvents();
+        this.showWelcomeMessage();
+    }
+    
+    bindEvents() {
+        // Toggle chatbot
+        document.getElementById('chatbotToggle').addEventListener('click', () => {
+            this.toggleChatbot();
+        });
+        
+        // Close chatbot
+        document.getElementById('chatbotClose').addEventListener('click', () => {
+            this.closeChatbot();
+        });
+        
+        // Send message
+        document.getElementById('chatbotSend').addEventListener('click', () => {
+            this.sendMessage();
+        });
+        
+        // Enter key to send
+        document.getElementById('chatbotInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.sendMessage();
+            }
+        });
+        
+        // Quick questions
+        document.querySelectorAll('.quick-question').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const question = e.target.dataset.question;
+                this.addUserMessage(question);
+                this.processMessage(question);
+            });
+        });
+    }
+    
+    toggleChatbot() {
+        this.isOpen = !this.isOpen;
+        const container = document.getElementById('chatbotContainer');
+        
+        if (this.isOpen) {
+            container.classList.add('active');
+            document.getElementById('chatbotInput').focus();
+        } else {
+            container.classList.remove('active');
+        }
+    }
+    
+    closeChatbot() {
+        this.isOpen = false;
+        document.getElementById('chatbotContainer').classList.remove('active');
+    }
+    
+    addUserMessage(message) {
+        const messagesContainer = document.getElementById('chatbotMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message user-message';
+        messageDiv.innerHTML = `
+            <div class="message-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="message-content">
+                <p>${this.escapeHtml(message)}</p>
+            </div>
+        `;
+        messagesContainer.appendChild(messageDiv);
+        this.scrollToBottom();
+    }
+    
+    addBotMessage(message, showTyping = true) {
+        if (showTyping) {
+            this.showTypingIndicator();
+        }
+        
+        setTimeout(() => {
+            if (showTyping) {
+                this.hideTypingIndicator();
+            }
+            
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>${message}</p>
+                </div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            this.scrollToBottom();
+        }, showTyping ? 1000 : 0);
+    }
+    
+    showTypingIndicator() {
+        this.isTyping = true;
+        const messagesContainer = document.getElementById('chatbotMessages');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message bot-message';
+        typingDiv.id = 'typingIndicator';
+        typingDiv.innerHTML = `
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        `;
+        messagesContainer.appendChild(typingDiv);
+        this.scrollToBottom();
+    }
+    
+    hideTypingIndicator() {
+        this.isTyping = false;
+        const typingIndicator = document.getElementById('typingIndicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+    
+    processMessage(message) {
+        const lowerMessage = message.toLowerCase();
+        let response = null;
+        
+        // Check each knowledge category
+        for (const [category, data] of Object.entries(this.knowledgeBase)) {
+            if (data.keywords.some(keyword => lowerMessage.includes(keyword))) {
+                response = data.response;
+                break;
+            }
+        }
+        
+        // If no specific match, provide general response
+        if (!response) {
+            response = `I understand you're asking about "${message}". Let me help you with that!
+
+I can provide information about:
+• My work experience and career
+• Technical skills and technologies
+• Projects I've developed
+• Educational background
+• Contact information
+
+Could you please be more specific about what you'd like to know? You can also use the quick question buttons for common topics.`;
+        }
+        
+        this.addBotMessage(response);
+    }
+    
+    sendMessage() {
+        const input = document.getElementById('chatbotInput');
+        const message = input.value.trim();
+        
+        if (message && !this.isTyping) {
+            this.addUserMessage(message);
+            this.processMessage(message);
+            input.value = '';
+        }
+    }
+    
+    scrollToBottom() {
+        const messagesContainer = document.getElementById('chatbotMessages');
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    showWelcomeMessage() {
+        // Welcome message is already in HTML
+    }
+}
+
+// Initialize chatbot when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new AIChatbot();
+});
